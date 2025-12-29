@@ -1,55 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Todo In-Memory Python Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Agentic Code Generation
+All production code MUST be generated through Claude Code. No manually written code is permitted. This ensures consistent quality, traceability, and alignment with the agentic development workflow. Every implementation action originates from an AI-assisted prompt, enabling reproducible iteration and continuous improvement.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spec-Driven Development
+Every feature, bug fix, or refactoring MUST begin with an updated specification file. The spec serves as the authoritative source of truth before any implementation begins. Changes to requirements necessitate spec updates before code generation proceeds. This guarantees clarity, traceability, and alignment across all development activities.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clean Code Principles
+All Python code MUST follow clean code practices: meaningful naming, single responsibility functions, minimal complexity, and comprehensive documentation. Code should be self-documenting where possible with inline comments explaining non-obvious logic. The project maintains a simple structure without premature abstraction or over-engineering.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. In-Memory Storage
+All task data MUST be stored exclusively in memory using Python data structures. No external databases, file persistence, or third-party storage solutions are permitted. This constraint simplifies the architecture and focuses the exercise on agentic development workflow rather than data management complexity.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. CLI-First Interface
+The application MUST expose all functionality through a command-line interface. Text-based input and output ensure debuggability and simplicity. Interactive prompts guide users through operations, with clear feedback for success and error states.
 
-### [PRINCIPLE_6_NAME]
+### VI. Structured Iteration
+Development MUST follow a reproducible, structured workflow: spec → plan → tasks → implementation. Each phase produces documented artifacts that enable parallel work, independent testing, and incremental delivery. The focus is on clarity, testability, and maintaining high specification standards throughout the project lifecycle.
 
+## Development Workflow
 
-[PRINCIPLE__DESCRIPTION]
+All changes MUST follow this sequence:
+1. Update feature specification in `specs/<feature>/spec.md`
+2. Create implementation plan in `specs/<feature>/plan.md`
+3. Generate task list in `specs/<feature>/tasks.md`
+4. Execute tasks using Claude Code with red-green-refactor cycle
+5. Verify completion against acceptance criteria
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Project Structure
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+```
+specs/<feature>/
+├── spec.md           # Feature requirements and user stories
+├── plan.md           # Architecture and implementation approach
+└── tasks.md          # Actionable implementation tasks
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+src/
+├── models/           # Data models (Task entity)
+├── services/         # Business logic (TodoService)
+└── cli/              # Command-line interface
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+tests/
+├── unit/             # Unit tests for models and services
+└── integration/      # End-to-end CLI tests
+```
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The Constitution supersedes all other development practices within this project. Amendments require:
+1. Documentation of proposed changes
+2. Review and approval
+3. Version increment according to semantic versioning rules
+4. Update to LAST_AMENDED_DATE
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Compliance verification is required for all changes:
+- All PRs/reviews MUST verify constitution compliance
+- Complexity MUST be justified with clear rationale
+- Refer to CLAUDE.md for runtime development guidance
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-29 | **Last Amended**: 2025-12-29

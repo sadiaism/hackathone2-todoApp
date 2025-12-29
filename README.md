@@ -15,12 +15,12 @@ A simple console-based Todo application written in Python.
 
 ### Prerequisites
 
-- Python 3.6 or higher
+- Python 3.12 or higher
 
 ### Running the App
 
 ```bash
-python main.py
+uv run python main.py
 ```
 
 ## Usage
